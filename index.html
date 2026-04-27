@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula: Map, Filter e Reduce em JavaScript</title>
+    <!-- Tailwind CSS para estilização rápida e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos adicionais para blocos de código */
+        pre {
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed antialiased">
+
+    <!-- Cabeçalho / Hero -->
+    <header class="bg-indigo-600 text-white py-16 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Dominando Map, Filter e Reduce</h1>
+            <p class="text-xl text-indigo-100">O guia definitivo para programação funcional com arrays em JavaScript.</p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- Introdução -->
+        <section>
+            <p class="text-lg text-slate-600">
+                Em JavaScript, os métodos <strong>map</strong>, <strong>filter</strong> e <strong>reduce</strong> são funções de alta ordem (higher-order functions) embutidas no protótipo de Array. Elas permitem manipular e transformar dados de forma declarativa, legível e sem alterar o array original (imutabilidade).
+            </p>
+        </section>
+
+        <!-- MAP -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg font-bold text-xl">.map()</div>
+                <h2 class="text-2xl font-bold text-slate-800">Transformação</h2>
+            </div>
+            <p class="mb-4 text-slate-600">
+                O método <code>map()</code> cria um <strong>novo array</strong> com os resultados da chamada de uma função fornecida para cada elemento do array original. Usa o map quando precisas de traduzir ou alterar os dados de uma forma para outra. O array resultante terá sempre o <strong>mesmo tamanho</strong> do array original.
+            </p>
+            <div class="bg-slate-900 rounded-xl p-4 shadow-inner">
+<pre><code class="text-blue-300">const numeros = [1, 2, 3, 4];
+
+<span class="text-slate-400">// Multiplicar cada número por 2</span>
+const dobrados = numeros.map(num => num * 2);
+
+console.log(dobrados); <span class="text-green-400">// [2, 4, 6, 8]</span></code></pre>
+            </div>
+        </section>
+
+        <!-- FILTER -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-orange-100 text-orange-600 p-2 rounded-lg font-bold text-xl">.filter()</div>
+                <h2 class="text-2xl font-bold text-slate-800">Seleção</h2>
+            </div>
+            <p class="mb-4 text-slate-600">
+                O método <code>filter()</code> cria um <strong>novo array</strong> contendo apenas os elementos que passarem num teste (uma função que retorna um booleano: <em>true</em> ou <em>false</em>). Usa o filter quando precisas de remover itens indesejados. O array resultante pode ser <strong>menor</strong> que o original.
+            </p>
+            <div class="bg-slate-900 rounded-xl p-4 shadow-inner">
+<pre><code class="text-orange-300">const numeros = [1, 2, 3, 4, 5, 6];
+
+<span class="text-slate-400">// Ficar apenas com os números pares</span>
+const pares = numeros.filter(num => num % 2 === 0);
+
+console.log(pares); <span class="text-green-400">// [2, 4, 6]</span></code></pre>
+            </div>
+        </section>
+
+        <!-- REDUCE -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-purple-100 text-purple-600 p-2 rounded-lg font-bold text-xl">.reduce()</div>
+                <h2 class="text-2xl font-bold text-slate-800">Acumulação</h2>
+            </div>
+            <p class="mb-4 text-slate-600">
+                O método <code>reduce()</code> executa uma função reducer (fornecida por ti) em cada elemento do array, resultando num <strong>único valor de retorno</strong>. É muito poderoso e pode ser usado para somar números, transformar um array num objeto, etc. Recebe um acumulador e o valor atual.
+            </p>
+            <div class="bg-slate-900 rounded-xl p-4 shadow-inner">
+<pre><code class="text-purple-300">const precos = [10, 20, 30];
+
+<span class="text-slate-400">// Somar todos os preços (começando com acumulador em 0)</span>
+const total = precos.reduce((acumulador, precoAtual) => {
+    return acumulador + precoAtual;
+}, 0);
+
+console.log(total); <span class="text-green-400">// 60</span></code></pre>
+            </div>
+        </section>
+
+        <!-- ENCADEAMENTO (CHAINING) E PRÁTICA INTERATIVA -->
+        <section class="bg-slate-900 text-slate-200 p-8 rounded-2xl shadow-xl border border-slate-700">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-2">Encadeamento (Chaining)</h2>
+                    <p class="text-slate-400">A verdadeira magia acontece quando juntamos os três métodos!</p>
+                </div>
+            </div>
+            
+            <p class="mb-6">
+                Imagina que temos uma lista de candidatos. Queremos descobrir a <strong>soma das notas</strong>, mas <strong>apenas dos candidatos maiores de idade (18+)</strong>.
+            </p>
+
+            <div class="bg-slate-950 rounded-xl p-4 shadow-inner border border-slate-800 mb-6 overflow-x-auto">
+<pre><code class="text-slate-300">const candidatos = [
+  { nome: 'Leo', idade: 17, nota: 8 },
+  { nome: 'Bia', idade: 22, nota: 9 },
+  { nome: 'Rui', idade: 19, nota: 7 },
+  { nome: 'Sol', idade: 16, nota: 10 }
+];
+
+const somaNotasAdultos = candidatos
+  <span class="text-orange-400">.filter(c => c.idade >= 18)</span>     <span class="text-slate-500">// 1º: Filtra Bia (22) e Rui (19)</span>
+  <span class="text-blue-400">.map(c => c.nota)</span>               <span class="text-slate-500">// 2º: Extrai as notas [9, 7]</span>
+  <span class="text-purple-400">.reduce((acc, nota) => acc + nota, 0);</span> <span class="text-slate-500">// 3º: Soma 9 + 7</span>
+</code></pre>
+            </div>
+
+            <!-- Interatividade -->
+            <div class="pt-6 border-t border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-slate-400 text-sm">Clica no botão para executar o código acima e ver o resultado real.</p>
+                <button onclick="executarExemplo()" class="bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center gap-2 w-full sm:w-auto justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path></svg>
+                    Executar Código
+                </button>
+            </div>
+            
+            <!-- Div para exibir o resultado da execução -->
+            <div id="resultado-box" class="hidden mt-6 bg-slate-800 p-4 rounded-lg border border-emerald-500 transition-all duration-300">
+                <span class="text-slate-400 text-sm block mb-1">Saída (Console):</span>
+                <code id="valor-resultado" class="text-emerald-400 text-2xl font-mono font-bold"></code>
+            </div>
+        </section>
+
+        <!-- EXERCÍCIOS PRÁTICOS -->
+        <section class="bg-indigo-50 p-8 rounded-2xl shadow-sm border border-indigo-100">
+            <h2 class="text-3xl font-bold text-indigo-900 mb-4">Mãos à Obra: Exercícios Práticos</h2>
+            <p class="mb-8 text-indigo-700">Testa os teus conhecimentos! Tenta resolver os exercícios abaixo no teu editor de código ou na consola do navegador. Clica em "Ver Solução" apenas quando tiveres terminado.</p>
+
+            <!-- Exercício 1 -->
+            <div class="mb-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded uppercase">.map()</span>
+                    <h3 class="text-xl font-bold text-slate-800">1. Preços com IVA</h3>
+                </div>
+                <p class="text-slate-600 mb-4">Dado um array de preços sem impostos <code>[10, 25, 40]</code>, cria um novo array com os preços com IVA (adiciona 23% a cada valor). Multiplica por <code>1.23</code>.</p>
+                <details class="group cursor-pointer">
+                    <summary class="text-indigo-600 font-semibold hover:text-indigo-800 select-none">Ver Solução</summary>
+                    <div class="mt-4 bg-slate-900 p-4 rounded-lg cursor-text">
+<pre><code class="text-slate-300">const precosBase = [10, 25, 40];
+const precosComIva = precosBase.map(preco => preco * 1.23);
+
+console.log(precosComIva); <span class="text-slate-500">// [12.3, 30.75, 49.2]</span></code></pre>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Exercício 2 -->
+            <div class="mb-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-orange-100 text-orange-700 text-xs font-bold px-2 py-1 rounded uppercase">.filter()</span>
+                    <h3 class="text-xl font-bold text-slate-800">2. Filtrar Palavras Longas</h3>
+                </div>
+                <p class="text-slate-600 mb-4">Dado o array <code>['sol', 'programação', 'mar', 'javascript', 'céu']</code>, usa o filter para criar um array apenas com as palavras que tenham <strong>mais de 5 letras</strong>.</p>
+                <details class="group cursor-pointer">
+                    <summary class="text-indigo-600 font-semibold hover:text-indigo-800 select-none">Ver Solução</summary>
+                    <div class="mt-4 bg-slate-900 p-4 rounded-lg cursor-text">
+<pre><code class="text-slate-300">const palavras = ['sol', 'programação', 'mar', 'javascript', 'céu'];
+const longas = palavras.filter(palavra => palavra.length > 5);
+
+console.log(longas); <span class="text-slate-500">// ['programação', 'javascript']</span></code></pre>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Exercício 3 -->
+            <div class="mb-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-purple-100 text-purple-700 text-xs font-bold px-2 py-1 rounded uppercase">.reduce()</span>
+                    <h3 class="text-xl font-bold text-slate-800">3. Carrinho de Compras</h3>
+                </div>
+                <p class="text-slate-600 mb-4">Tens um array de itens num carrinho: <code>[{nome: 'Rato', preço: 20}, {nome: 'Teclado', preço: 45}, {nome: 'Monitor', preço: 150}]</code>. Descobre o valor total a pagar.</p>
+                <details class="group cursor-pointer">
+                    <summary class="text-indigo-600 font-semibold hover:text-indigo-800 select-none">Ver Solução</summary>
+                    <div class="mt-4 bg-slate-900 p-4 rounded-lg cursor-text">
+<pre><code class="text-slate-300">const carrinho = [
+  {nome: 'Rato', preco: 20},
+  {nome: 'Teclado', preco: 45},
+  {nome: 'Monitor', preco: 150}
+];
+
+const total = carrinho.reduce((acc, item) => acc + item.preco, 0);
+
+console.log(total); <span class="text-slate-500">// 215</span></code></pre>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Exercício 4 (Desafio Final) -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-indigo-500">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded uppercase">Desafio Boss</span>
+                    <h3 class="text-xl font-bold text-slate-800">4. O Combo Supremo</h3>
+                </div>
+                <p class="text-slate-600 mb-4">
+                    Com o array de produtos abaixo, faz uma cadeia (chaining) para:
+                    <br>1. <strong>Filtrar</strong> apenas os produtos da categoria <code>'eletrónica'</code>.
+                    <br>2. <strong>Mapear</strong> para obter apenas os preços desses produtos.
+                    <br>3. <strong>Reduzir</strong> para encontrar a soma total desses preços.
+                </p>
+                <div class="bg-slate-100 p-3 rounded-lg mb-4 text-sm overflow-x-auto">
+<pre><code>const produtos = [
+  { id: 1, nome: 'T-shirt', categoria: 'roupa', preco: 15 },
+  { id: 2, nome: 'Fones', categoria: 'eletrónica', preco: 50 },
+  { id: 3, nome: 'Sapatilhas', categoria: 'roupa', preco: 80 },
+  { id: 4, nome: 'Powerbank', categoria: 'eletrónica', preco: 30 }
+];</code></pre>
+                </div>
+                <details class="group cursor-pointer">
+                    <summary class="text-indigo-600 font-semibold hover:text-indigo-800 select-none">Ver Solução</summary>
+                    <div class="mt-4 bg-slate-900 p-4 rounded-lg cursor-text overflow-x-auto">
+<pre><code class="text-slate-300">const totalEletronica = produtos
+  .filter(p => p.categoria === 'eletrónica') <span class="text-slate-500">// Pega nos Fones e Powerbank</span>
+  .map(p => p.preco)                         <span class="text-slate-500">// Extrai [50, 30]</span>
+  .reduce((acc, preco) => acc + preco, 0);   <span class="text-slate-500">// Soma 50 + 30</span>
+
+console.log(totalEletronica); <span class="text-slate-500">// 80</span></code></pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-200 text-slate-600 py-8 text-center mt-12">
+        <p class="text-sm font-medium">Pratique e domine a programação funcional em JavaScript! 🚀</p>
+    </footer>
+
+    <!-- Lógica Interativa -->
+    <script>
+        function executarExemplo() {
+            // Os mesmos dados do exemplo de encadeamento
+            const candidatos = [
+              { nome: 'Leo', idade: 17, nota: 8 },
+              { nome: 'Bia', idade: 22, nota: 9 },
+              { nome: 'Rui', idade: 19, nota: 7 },
+              { nome: 'Sol', idade: 16, nota: 10 }
+            ];
+
+            // Executando as funções de alta ordem
+            const somaNotasAdultos = candidatos
+              .filter(c => c.idade >= 18)     
+              .map(c => c.nota)               
+              .reduce((acc, nota) => acc + nota, 0); 
+
+            // Manipulação do DOM para exibir o resultado
+            const resultadoBox = document.getElementById('resultado-box');
+            const valorResultado = document.getElementById('valor-resultado');
+            
+            valorResultado.innerText = `> ${somaNotasAdultos}`;
+            resultadoBox.classList.remove('hidden');
+            
+            // Adiciona uma pequena animação de destaque (flash)
+            resultadoBox.animate([
+                { backgroundColor: '#064e3b' },
+                { backgroundColor: '#1e293b' }
+            ], { duration: 500 });
+        }
+    </script>
+</body>
+</html>
